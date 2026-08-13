@@ -7,8 +7,10 @@ import RegisterPage from './pages/RegisterPage';
 import DashboardPage from './pages/DashboardPage';
 import GeneratePage from './pages/GeneratePage';
 import ProjectsPage from './pages/ProjectsPage';
+import TemplatesPage from './pages/TemplatesPage';
 import HistoryPage from './pages/HistoryPage';
 import BillingPage from './pages/BillingPage';
+import SettingsPage from './pages/SettingsPage';
 
 export default function App() {
   return (
@@ -29,8 +31,10 @@ export default function App() {
             <Route index element={<DashboardPage />} />
             <Route path="generate" element={<GeneratePage />} />
             <Route path="projects" element={<ProjectsPage />} />
+            <Route path="templates" element={<TemplatesPage />} />
             <Route path="history" element={<HistoryPage />} />
             <Route path="billing" element={<BillingPage />} />
+            <Route path="settings" element={<SettingsPage />} />
           </Route>
 
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

@@ -52,5 +52,38 @@ export const Icon = {
     <svg viewBox="0 0 20 20" fill="none" {...p}>
       <path d="M10 4V16M4 10H16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
+  ),
+  Menu: (p) => (
+    <svg viewBox="0 0 20 20" fill="none" {...p}>
+      <path d="M3 6H17M3 10H17M3 14H17" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  Close: (p) => (
+    <svg viewBox="0 0 20 20" fill="none" {...p}>
+      <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+    </svg>
+  ),
+  Settings: (p) => (
+    <svg viewBox="0 0 20 20" fill="none" {...p}>
+      <circle cx="10" cy="10" r="2.5" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M10 2.5V4.5M10 15.5V17.5M17.5 10H15.5M4.5 10H2.5M15.1 4.9L13.7 6.3M6.3 13.7L4.9 15.1M15.1 15.1L13.7 13.7M6.3 6.3L4.9 4.9" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  ),
+  Download: (p) => (
+    <svg viewBox="0 0 20 20" fill="none" {...p}>
+      <path d="M10 3V13M10 13L6.5 9.5M10 13L13.5 9.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M3.5 15.5V16.5C3.5 17.05 3.95 17.5 4.5 17.5H15.5C16.05 17.5 16.5 17.05 16.5 16.5V15.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  ),
+  Search: (p) => (
+    <svg viewBox="0 0 20 20" fill="none" {...p}>
+      <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.4" />
+      <path d="M16 16L12.5 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+    </svg>
+  ),
+  Bookmark: (p) => (
+    <svg viewBox="0 0 20 20" fill="none" {...p}>
+      <path d="M5 3H15V17L10 13.5L5 17V3Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
   )
 };

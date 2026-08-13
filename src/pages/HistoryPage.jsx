@@ -6,14 +6,25 @@ export default function HistoryPage() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [exporting, setExporting] = useState(false);
 
   const load = () => {
     setLoading(true);
-    const params = filter === 'favorites' ? { favorite: true } : {};
+    const params = {};
+    if (filter === 'favorites') params.favorite = true;
+    if (search.trim()) params.search = search.trim();
     generationsApi.list(params).then((res) => setItems(res.data.data)).finally(() => setLoading(false));
   };
 
   useEffect(load, [filter]);
+
+  // Debounce search-as-you-type
+  useEffect(() => {
+    const timeout = setTimeout(load, 400);
+    return () => clearTimeout(timeout);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search]);
 
   const toggleFavorite = async (id) => {
     await generationsApi.toggleFavorite(id);
@@ -26,33 +37,74 @@ export default function HistoryPage() {
     load();
   };
 
+  const handleExport = async () => {
+    setExporting(true);
+    try {
+      const res = await generationsApi.export();
+      const url = window.URL.createObjectURL(new Blob([res.data], { type: 'text/csv' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', 'contentpilot-generations.csv');
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+    } catch {
+      alert('Could not export right now.');
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
-    <div className="p-8 max-w-4xl">
-      <header className="mb-8 flex items-center justify-between">
+    <div className="p-4 sm:p-6 lg:p-8 max-w-4xl">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-ink-soft mb-1">Log</p>
           <h1 className="font-display text-2xl font-semibold">History</h1>
         </div>
-        <div className="flex gap-1 bg-surface rounded-lg p-1">
-          {['all', 'favorites'].map((f) => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium capitalize transition ${
-                filter === f ? 'bg-bg shadow-sm' : 'text-ink-soft'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
+        <div className="flex items-center gap-2">
+          <div className="flex gap-1 bg-surface rounded-lg p-1">
+            {['all', 'favorites'].map((f) => (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`px-3 py-1.5 rounded-md text-sm font-medium capitalize transition ${
+                  filter === f ? 'bg-bg shadow-sm' : 'text-ink-soft'
+                }`}
+              >
+                {f}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={handleExport}
+            disabled={exporting}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border text-sm font-medium px-3 py-1.5 hover:bg-surface transition disabled:opacity-50"
+          >
+            <Icon.Download className="w-4 h-4" />
+            {exporting ? 'Exporting…' : 'Export CSV'}
+          </button>
         </div>
       </header>
+
+      <div className="relative mb-6">
+        <Icon.Search className="w-4 h-4 text-ink-soft absolute left-3 top-1/2 -translate-y-1/2" />
+        <input
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          placeholder="Search by topic or content…"
+          className="input pl-9"
+        />
+      </div>
 
       {loading && <p className="text-sm text-ink-soft">Loading…</p>}
 
       {!loading && items.length === 0 && (
         <div className="rounded-xl border border-dashed border-border p-10 text-center">
-          <p className="text-sm text-ink-soft">Nothing here yet. Generated content will appear as a log entry.</p>
+          <p className="text-sm text-ink-soft">
+            {search ? 'No generations match your search.' : 'Nothing here yet. Generated content will appear as a log entry.'}
+          </p>
         </div>
       )}
 
