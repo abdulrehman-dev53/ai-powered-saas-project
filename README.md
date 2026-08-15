@@ -7,6 +7,8 @@ React (Vite) client for ContentPilot AI, an AI-powered content generation SaaS. 
 - React Router
 - Tailwind CSS v4
 - Axios
+## Live Link
+ai-powered-saas-project.vercel.app
 
 ## Design
 - **Palette**: white/off-white surfaces, near-black ink, signal-amber accent (`#E8A33D`), teal for positive states
